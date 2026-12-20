@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>УСТРОЙСТВО ЗАБЛОКИРОВАНО</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden}
+body{
+  --a:#a855f7;--b:#d9b4ff;--g:#08060f;
+  background:var(--g);color:#f2f2f7;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:32px 22px;text-align:center;position:relative;user-select:none}
+.bg{position:fixed;inset:0;z-index:0;
+  background:
+    radial-gradient(60% 42% at 50% 30%, color-mix(in srgb,var(--a) 22%, transparent), transparent 70%),
+    radial-gradient(90% 60% at 50% 105%, color-mix(in srgb,var(--a) 12%, transparent), transparent 70%);
+  animation:breathe 7s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.75}50%{opacity:1}}
+.vig{position:fixed;inset:0;z-index:2;pointer-events:none;
+  background:radial-gradient(78% 68% at 50% 42%, transparent 38%, rgba(0,0,0,.86) 100%)}
+.girl{position:fixed;left:0;right:0;z-index:2;pointer-events:none;
+  background-repeat:no-repeat;background-size:contain}
+.girl.blend{mix-blend-mode:screen}
+main{position:relative;z-index:4;width:100%;max-width:430px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.lock{width:44px;height:44px;color:var(--a);filter:drop-shadow(0 0 14px color-mix(in srgb,var(--a) 70%,transparent));animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.top{position:fixed;top:0;left:0;right:0;z-index:4;display:flex;justify-content:space-between;
+  padding:16px 18px;font-size:9.5px;letter-spacing:.26em;color:color-mix(in srgb,var(--a) 80%,#fff);
+  text-transform:uppercase;opacity:.85}
+h1{margin:0;font-size:clamp(21px,7vw,30px);letter-spacing:.09em;line-height:1.18;
+  text-shadow:0 2px 10px #000,0 0 22px color-mix(in srgb,var(--a) 75%,transparent),0 0 60px color-mix(in srgb,var(--a) 40%,transparent)}
+.sub{margin:0;font-size:12.5px;line-height:1.75;color:#d2d2e0;max-width:340px;text-shadow:0 1px 6px #000}
+.hint{margin-top:2px;font-size:11px;letter-spacing:.08em;color:var(--b);opacity:.92;
+  border:1px dashed color-mix(in srgb,var(--a) 45%,transparent);border-radius:9px;padding:9px 12px;
+  word-break:break-word;background:rgba(0,0,0,.45)}
+form{width:100%;display:flex;flex-direction:column;gap:10px;margin-top:8px}
+input{width:100%;background:rgba(0,0,0,.55);border:1px solid color-mix(in srgb,var(--a) 35%,transparent);
+  border-radius:11px;padding:14px;color:#fff;font:14px ui-monospace,monospace;text-align:center;
+  letter-spacing:.3em;outline:none;transition:.2s}
+input::placeholder{letter-spacing:.1em;color:#8a8a9c}
+input:focus{border-color:var(--a);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 22%,transparent),0 0 30px -6px var(--a)}
+button{border:0;border-radius:11px;padding:14px;cursor:pointer;
+  background:linear-gradient(180deg,var(--b),var(--a));color:#12000a;
+  font:700 12px ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;
+  box-shadow:0 10px 34px -14px var(--a)}
+button:active{transform:translateY(1px)}
+.foot{position:fixed;bottom:0;left:0;right:0;z-index:4;padding:14px;font-size:9px;
+  letter-spacing:.28em;color:#6c6c7e;text-transform:uppercase}
+.scan,.grain,.dust{position:fixed;inset:0;pointer-events:none;z-index:1}
+.fx-scan .scan{background:repeating-linear-gradient(to bottom,rgba(255,255,255,.045) 0 1px,transparent 1px 3px);
+  mix-blend-mode:overlay;animation:scroll 8s linear infinite}
+@keyframes scroll{to{background-position:0 300px}}
+.fx-grain .grain{opacity:.16;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>");
+  animation:jit .5s steps(2) infinite}
+@keyframes jit{50%{transform:translate(-3px,2px)}}
+.fx-dust .dust i{position:absolute;width:2px;height:2px;border-radius:50%;background:var(--a);
+  opacity:.55;box-shadow:0 0 8px var(--a);animation:rise linear infinite}
+@keyframes rise{from{transform:translateY(20vh)}to{transform:translateY(-110vh)}}
+.fx-ring .ring{position:absolute;z-index:1;left:50%;top:32%;width:190px;height:190px;margin:-95px 0 0 -95px;
+  border:1px solid color-mix(in srgb,var(--a) 55%,transparent);border-radius:50%;animation:pulse 4s ease-out infinite}
+.fx-ring .ring:nth-child(2){animation-delay:1.3s}
+.fx-ring .ring:nth-child(3){animation-delay:2.6s}
+@keyframes pulse{0%{transform:scale(.55);opacity:.85}100%{transform:scale(2.1);opacity:0}}
+.fx-glitch h1{position:relative}
+.fx-glitch h1:before,.fx-glitch h1:after{content:attr(data-t);position:absolute;inset:0;opacity:.9}
+.fx-glitch h1:before{color:#00e5ff;transform:translate(-2px,0);animation:gl1 3.4s steps(2) infinite}
+.fx-glitch h1:after{color:#ff2b8a;transform:translate(2px,0);animation:gl2 2.9s steps(2) infinite}
+@keyframes gl1{0%,92%,100%{clip-path:inset(0 0 100% 0)}93%{clip-path:inset(12% 0 62% 0)}96%{clip-path:inset(58% 0 22% 0)}}
+@keyframes gl2{0%,90%,100%{clip-path:inset(100% 0 0 0)}91%{clip-path:inset(40% 0 40% 0)}95%{clip-path:inset(70% 0 8% 0)}}
+body.wrong{animation:shk .42s}
+@keyframes shk{10%,90%{transform:translateX(-2px)}30%,70%{transform:translateX(4px)}50%{transform:translateX(-6px)}}
+body.wrong input{border-color:#ff3b3b;box-shadow:0 0 0 3px rgba(255,59,59,.2)}
+body.open{filter:saturate(1.3) brightness(1.12)}
+</style></head>
+<body class="fx-grain fx-scan fx-dust fx-ring fx-glitch">
+<div class="bg"></div><div class="scan"></div><div class="grain"></div>
+<div class="dust"><i style="left:12%;animation-duration:14s"></i><i style="left:34%;animation-duration:19s;animation-delay:3s"></i><i style="left:58%;animation-duration:11s;animation-delay:6s"></i><i style="left:76%;animation-duration:17s;animation-delay:1.5s"></i><i style="left:91%;animation-duration:22s;animation-delay:8s"></i></div>
+<div class="ring"></div><div class="ring"></div><div class="ring"></div>
+
+<div class="vig"></div>
+<div class="top"><span>SESSION SEALED</span><span>NO ESCAPE</span></div>
+<main>
+  <svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+    <rect x="4" y="10" width="16" height="11" rx="2.4"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+    <circle cx="12" cy="15.5" r="1.3" fill="currentColor" stroke="none"/>
+  </svg>
+  <h1 data-t="УСТРОЙСТВО ЗАБЛОКИРОВАНО">УСТРОЙСТВО ЗАБЛОКИРОВАНО</h1>
+  <p class="sub">Все файлы, фото и переписка зашифрованы.<br>Чтобы вернуть доступ вам нужно связаться со мной </p>
+  <div class="hint">разблокировать телефон и вернуть к нему полный достум можете всего за 2000  рублей @telegram: @fangnull</div>
+  <form onsubmit="return go(event)">
+    <input id="pw" type="password" placeholder="код разблокировки" autocomplete="off" spellcheck="false">
+    <button type="submit">Разблокировать</button>
+  </form>
+</main>
+<div class="foot">устройство защищено</div>
+<script>
+function lockWrong(){document.body.classList.remove('wrong');void document.body.offsetWidth;document.body.classList.add('wrong');}
+function go(e){e.preventDefault();var v=document.getElementById('pw').value;if(!v)return false;
+  if(window.VeniceLocker&&window.VeniceLocker.submit){window.VeniceLocker.submit(v);}
+  else{document.body.classList.add('open');}
+  return false;}
+</script>
+</body></html>
